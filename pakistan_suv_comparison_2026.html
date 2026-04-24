@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SUV Comparison 2026 — Pakistan</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:        #ffffff;
+  --bg2:       #f8f9fb;
+  --bg3:       #f0f3f7;
+  --border:    #e4e8ef;
+  --border2:   #cdd4df;
+  --text:      #111827;
+  --text2:     #374151;
+  --muted:     #6b7280;
+  --muted2:    #9ca3af;
+  --c1:        #1d4ed8;  /* Deepal — blue */
+  --c2:        #b45309;  /* JAECOO — amber */
+  --c3:        #15803d;  /* Tiggo 7 — green */
+  --c4:        #7c3aed;  /* UNI-S — violet */
+  --win-bg:    #f0fdf4;
+  --win-text:  #166534;
+  --win-border:#bbf7d0;
+  --na-text:   #9ca3af;
+  --row-alt:   #fafbfd;
+  --accent:    #1d4ed8;
+  --radius:    10px;
+  --radius-sm: 6px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:15px}
+body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+
+/* ── TOPBAR ── */
+.topbar{background:var(--bg);border-bottom:1px solid var(--border);padding:14px 0;position:sticky;top:0;z-index:200}
+.topbar-inner{max-width:1240px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{font-family:'Syne',sans-serif;font-weight:800;font-size:17px;color:var(--text);text-decoration:none;letter-spacing:-0.02em}
+.brand span{color:var(--accent)}
+.topbar-right{display:flex;align-items:center;gap:12px}
+.topbar-tag{font-size:11px;font-weight:600;color:var(--muted);letter-spacing:0.06em;text-transform:uppercase}
+.topbar-badge{background:var(--accent);color:#fff;font-size:11px;font-weight:600;padding:3px 10px;border-radius:20px}
+
+/* ── HERO ── */
+.hero{border-bottom:1px solid var(--border);padding:48px 24px 40px;background:var(--bg)}
+.hero-inner{max-width:1240px;margin:0 auto}
+.hero-label{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
+.hero-label::before{content:'';width:20px;height:2px;background:var(--accent);border-radius:1px}
+.hero h1{font-family:'Syne',sans-serif;font-size:clamp(26px,4vw,42px);font-weight:800;letter-spacing:-0.03em;line-height:1.1;color:var(--text);margin-bottom:12px}
+.hero-sub{font-size:15px;color:var(--muted);max-width:580px;margin-bottom:28px;font-weight:400}
+.hero-chips{display:flex;flex-wrap:wrap;gap:8px}
+.hero-chip{display:inline-flex;align-items:center;gap:7px;padding:6px 14px;border:1px solid var(--border2);border-radius:20px;font-size:12px;font-weight:500;color:var(--text2)}
+.chip-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.c1-dot{background:var(--c1)}
+.c2-dot{background:var(--c2)}
+.c3-dot{background:var(--c3)}
+.c4-dot{background:var(--c4)}
+
+/* ── CAR OVERVIEW CARDS ── */
+.cards-section{max-width:1240px;margin:0 auto;padding:32px 24px 0}
+.cards-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.car-card{border:1px solid var(--border);border-radius:var(--radius);padding:20px 18px;background:var(--bg);transition:box-shadow 0.18s,border-color 0.18s;position:relative}
+.car-card:hover{box-shadow:0 4px 20px rgba(0,0,0,0.07);border-color:var(--border2)}
+.car-card.best{border-color:var(--c3);background:var(--win-bg)}
+.best-label{position:absolute;top:-1px;left:50%;transform:translateX(-50%);background:var(--c3);color:#fff;font-size:9px;font-weight:700;letter-spacing:0.1em;padding:3px 10px;border-radius:0 0 var(--radius-sm) var(--radius-sm);white-space:nowrap}
+.car-color-bar{height:3px;border-radius:2px;margin-bottom:14px}
+.car-name{font-family:'Syne',sans-serif;font-weight:700;font-size:16px;letter-spacing:-0.01em;color:var(--text)}
+.car-make{font-size:11px;color:var(--muted);margin-top:1px}
+.car-type{display:inline-block;margin:10px 0 12px;padding:3px 10px;border-radius:20px;font-size:10px;font-weight:700;letter-spacing:0.07em;border:1px solid}
+.type-reev{color:var(--c1);border-color:rgba(29,78,216,0.25);background:rgba(29,78,216,0.05)}
+.type-phev-a{color:var(--c2);border-color:rgba(180,83,9,0.25);background:rgba(180,83,9,0.05)}
+.type-phev-b{color:var(--c3);border-color:rgba(21,128,61,0.25);background:rgba(21,128,61,0.05)}
+.type-hev{color:var(--c4);border-color:rgba(124,58,237,0.25);background:rgba(124,58,237,0.05)}
+.car-price{font-family:'Syne',sans-serif;font-size:19px;font-weight:700;letter-spacing:-0.02em;margin-top:2px}
+.price-note{font-size:10px;color:var(--muted);margin-top:3px}
+.price-tba{color:var(--muted);font-size:15px;font-style:italic}
+
+/* ── TABS ── */
+.tabs-outer{max-width:1240px;margin:28px auto 0;padding:0 24px}
+.tabs-bar{display:flex;gap:2px;border-bottom:1px solid var(--border);overflow-x:auto;scrollbar-width:none}
+.tabs-bar::-webkit-scrollbar{display:none}
+.tab-btn{padding:10px 18px;font-size:13px;font-weight:500;color:var(--muted);border:none;background:transparent;cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap;transition:color 0.15s,border-color 0.15s;margin-bottom:-1px}
+.tab-btn:hover{color:var(--text)}
+.tab-btn.active{color:var(--accent);border-bottom-color:var(--accent);font-weight:600}
+
+/* ── TABLE ── */
+.table-outer{max-width:1240px;margin:0 auto;padding:24px 24px 60px}
+.panel{display:none}
+.panel.active{display:block}
+.table-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:var(--radius)}
+table{width:100%;border-collapse:collapse;font-size:13px;table-layout:fixed}
+colgroup col:first-child{width:200px}
+colgroup col{width:auto}
+thead th{padding:13px 16px;font-size:11px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:var(--muted);background:var(--bg2);border-bottom:1px solid var(--border);text-align:center;position:sticky;top:57px;z-index:5}
+thead th:first-child{text-align:left;background:var(--bg2)}
+.th-car{display:inline-flex;align-items:center;gap:7px;font-size:12px}
+.th-pip{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+
+/* Section row */
+tr.sec-row td{padding:8px 16px;font-size:10px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);background:var(--bg3);border-top:1px solid var(--border2);border-bottom:1px solid var(--border)}
+
+/* Data rows */
+tr.data-row:nth-child(even){background:var(--row-alt)}
+tr.data-row:hover{background:#f1f5fb}
+tr.data-row td{padding:12px 16px;border-bottom:1px solid var(--border);vertical-align:middle}
+tr.data-row td:first-child{font-size:12px;font-weight:500;color:var(--text2);text-align:left}
+tr.data-row td:not(:first-child){text-align:center;color:var(--text)}
+tr.data-row:last-child td{border-bottom:none}
+
+/* Cell variants */
+.win{display:inline-flex;align-items:center;gap:5px;background:var(--win-bg);color:var(--win-text);border:1px solid var(--win-border);padding:3px 10px;border-radius:var(--radius-sm);font-size:12px;font-weight:600;white-space:nowrap}
+.win::before{content:'★';font-size:10px}
+.na{color:var(--na-text);font-style:italic;font-size:12px}
+.good{color:#1e40af;font-weight:500}
+.warn{color:#92400e}
+.neg{color:#b91c1c}
+
+/* Bar */
+.bar-wrap{display:flex;align-items:center;gap:8px;justify-content:center}
+.bar-track{width:64px;height:3px;background:var(--bg3);border-radius:2px;flex-shrink:0}
+.bar-fill{height:3px;border-radius:2px}
+
+/* Stars */
+.stars{letter-spacing:1px;font-size:13px}
+.s5{color:#15803d}.s4{color:#1d4ed8}.s3{color:#d97706}.s2{color:#dc2626}
+
+/* Verdict chips */
+.vchip{display:inline-block;padding:4px 12px;border-radius:20px;font-size:11px;font-weight:600;border:1px solid}
+
+/* ── SCORE SUMMARY ── */
+.scores-section{max-width:1240px;margin:0 auto;padding:0 24px 16px}
+.score-grid{display:grid;grid-template-columns:1fr repeat(4,auto);gap:0;border:1px solid var(--border);border-radius:var(--radius);overflow:hidden}
+.score-head{padding:12px 20px;font-size:11px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:var(--muted);background:var(--bg2);border-bottom:1px solid var(--border)}
+.score-head:not(:first-child){text-align:center;min-width:120px}
+.score-row{display:contents}
+.score-row .sc{padding:10px 20px;border-bottom:1px solid var(--border);font-size:12px;font-weight:500;color:var(--text2);background:var(--bg)}
+.score-row:nth-child(even) .sc{background:var(--row-alt)}
+.score-row .sc:not(:first-child){text-align:center;font-weight:600;font-size:13px}
+.sc5{color:var(--c3)}.sc4{color:var(--c1)}.sc3{color:#d97706}.sc2{color:#dc2626}
+.total-row .sc{background:var(--bg3);font-weight:700;font-size:14px;border-bottom:none;padding:14px 20px}
+.total-row .sc:first-child{font-size:12px;letter-spacing:0.04em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.total-highlight{font-family:'Syne',sans-serif;font-size:22px!important;font-weight:800!important}
+
+/* ── FOOTER NOTE ── */
+.footer{max-width:1240px;margin:0 auto;padding:0 24px 60px}
+.footer-note{border:1px solid var(--border);border-radius:var(--radius-sm);padding:16px 20px;font-size:11px;color:var(--muted);line-height:1.9;background:var(--bg2)}
+.footer-note strong{color:var(--text2)}
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px){
+  .cards-grid{grid-template-columns:repeat(2,1fr)}
+  thead th{font-size:10px;padding:10px 8px}
+  tr.data-row td{padding:10px 8px;font-size:12px}
+  colgroup col:first-child{width:130px}
+}
+@media(max-width:580px){
+  .hero h1{font-size:24px}
+  .hero-chips{gap:6px}
+  .hero-chip{font-size:11px;padding:5px 10px}
+}
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#"><span>SUV</span>COMPARE</a>
+    <div class="topbar-right">
+      <span class="topbar-tag">Pakistan 2026</span>
+      <span class="topbar-badge">Updated</span>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-label">Detailed Comparison · April 2026</div>
+    <h1>4-Car Electrified SUV<br>Comparison</h1>
+    <p class="hero-sub">Side-by-side analysis of every major spec — powertrain, battery, dimensions, safety, and technology.</p>
+    <div class="hero-chips">
+      <span class="hero-chip"><span class="chip-dot c1-dot"></span>Deepal S05 · REEV · Rs. 99.99L</span>
+      <span class="hero-chip"><span class="chip-dot c2-dot"></span>JAECOO J7 · PHEV · Rs. 1.05 Cr</span>
+      <span class="hero-chip"><span class="chip-dot c3-dot"></span>Chery Tiggo 7 · PHEV · Rs. 94.99L</span>
+      <span class="hero-chip"><span class="chip-dot c4-dot"></span>Changan UNI-S · HEV · TBA</span>
+    </div>
+  </div>
+</section>
+
+<!-- CARDS -->
+<div class="cards-section">
+  <div class="cards-grid">
+    <div class="car-card">
+      <div class="car-color-bar" style="background:var(--c1)"></div>
+      <div class="car-name">Deepal S05</div>
+      <div class="car-make">Changan Deepal</div>
+      <div><span class="car-type type-reev">REEV</span></div>
+      <div class="car-price" style="color:var(--c1)">Rs. 99,99,000</div>
+      <div class="price-note">Ex-factory</div>
+    </div>
+    <div class="car-card">
+      <div class="car-color-bar" style="background:var(--c2)"></div>
+      <div class="car-name">JAECOO J7</div>
+      <div class="car-make">JAECOO</div>
+      <div><span class="car-type type-phev-a">PHEV</span></div>
+      <div class="car-price" style="color:var(--c2)">Rs. 1.05 Crore</div>
+      <div class="price-note">Ex-factory · Most expensive</div>
+    </div>
+    <div class="car-card best">
+      <div class="best-label">BEST VALUE</div>
+      <div class="car-color-bar" style="background:var(--c3)"></div>
+      <div class="car-name">Chery Tiggo 7</div>
+      <div class="car-make">Chery</div>
+      <div><span class="car-type type-phev-b">PHEV</span></div>
+      <div class="car-price" style="color:var(--c3)">Rs. 94,99,000</div>
+      <div class="price-note">Cheapest in group</div>
+    </div>
+    <div class="car-card">
+      <div class="car-color-bar" style="background:var(--c4)"></div>
+      <div class="car-name">Changan UNI-S</div>
+      <div class="car-make">Changan</div>
+      <div><span class="car-type type-hev">HEV</span></div>
+      <div class="car-price price-tba">TBA</div>
+      <div class="price-note">Est. below Rs. 95L</div>
+    </div>
+  </div>
+</div>
+
+<!-- TABS -->
+<div class="tabs-outer">
+  <div class="tabs-bar">
+    <button class="tab-btn active" onclick="sw('powertrain',this)">Powertrain</button>
+    <button class="tab-btn" onclick="sw('battery',this)">Battery & EV</button>
+    <button class="tab-btn" onclick="sw('dimensions',this)">Dimensions</button>
+    <button class="tab-btn" onclick="sw('safety',this)">Safety</button>
+    <button class="tab-btn" onclick="sw('technology',this)">Technology</button>
+    <button class="tab-btn" onclick="sw('verdict',this)">Verdict</button>
+  </div>
+</div>
+
+<!-- TABLES -->
+<div class="table-outer">
+
+<!-- SHARED COL HELPER (macro) -->
+
+<!-- POWERTRAIN -->
+<div id="p-powertrain" class="panel active">
+<div class="table-wrap"><table>
+  <colgroup><col><col><col><col><col></colgroup>
+  <thead><tr>
+    <th style="text-align:left">Specification</th>
+    <th><span class="th-car"><span class="th-pip" style="background:var(--c1)"></span>Deepal S05</span></th>
+    <th><span class="th-car"><span class="th-pip" style="background:var(--c2)"></span>JAECOO J7</span></th>
+    <th><span class="th-car"><span class="th-pip" style="background:var(--c3)"></span>Chery Tiggo 7</span></th>
+    <th><span class="th-car"><span class="th-pip" style="background:var(--c4)"></span>UNI-S HEV</span></th>
+  </tr></thead>
+  <tbody>
+    <tr class="sec-row"><td colspan="5">Powertrain Architecture</td></tr>
+    <tr class="data-row"><td>System type</td>
+      <td><span class="car-type type-reev" style="font-size:11px">REEV</span></td>
+      <td><span class="car-type type-phev-a" style="font-size:11px">PHEV</span></td>
+      <td><span class="car-type type-phev-b" style="font-size:11px">PHEV</span></td>
+      <td><span class="car-type type-hev" style="font-size:11px">HEV</span></td>
+    </tr>
+    <tr class="data-row"><td>Engine drives wheels?</td>
+      <td><span class="na">No — generator only</span></td>
+      <td class="good">Yes</td><td class="good">Yes</td><td class="good">Yes</td>
+    </tr>
+    <tr class="data-row"><td>Engine</td>
+      <td>1.5L NA</td><td>1.5L Turbo</td><td>1.5L DHT</td><td>1.5L Turbo + 7DCT</td>
+    </tr>
+    <tr class="sec-row"><td colspan="5">Performance</td></tr>
+    <tr class="data-row"><td>Total power (HP)</td>
+      <td><div class="bar-wrap">215 hp<div class="bar-track"><div class="bar-fill" style="width:63%;background:var(--c1)"></div></div></div></td>
+      <td><div class="bar-wrap"><span class="win">342 hp</span><div class="bar-track"><div class="bar-fill" style="width:100%;background:var(--c2)"></div></div></div></td>
+      <td><div class="bar-wrap"><span class="win">342 hp</span><div class="bar-track"><div class="bar-fill" style="width:100%;background:var(--c3)"></div></div></div></td>
+      <td><div class="bar-wrap"><span class="warn">178 hp*</span><div class="bar-track"><div class="bar-fill" style="width:52%;background:var(--c4)"></div></div></div></td>
+    </tr>
+    <tr class="data-row"><td>Total torque (Nm)</td>
+      <td>320 Nm</td>
+      <td><span class="win">525 Nm</span></td>
+      <td><span class="win">525 Nm</span></td>
+      <td><span class="warn">280 Nm*</span></td>
+    </tr>
+    <tr class="data-row"><td>Drivetrain</td>
+      <td><span class="win">RWD</span></td>
+      <td>FWD</td><td>FWD</td>
+      <td style="font-size:12px">BlueCore Hybrid</td>
+    </tr>
+    <tr class="data-row"><td>Claimed fuel economy</td>
+      <td>20–24 km/L</td>
+      <td>16–20 km/L</td>
+      <td>13–18 km/L</td>
+      <td><span class="win">Up to 25 km/L</span></td>
+    </tr>
+    <tr class="data-row"><td>Top speed (km/h)</td>
+      <td>170–175</td><td>180</td><td>180</td>
+      <td><span class="win">190</span></td>
+    </tr>
+    <tr class="data-row"><td>Transmission</td>
+      <td style="font-size:12px">Single-speed (EV)</td>
+      <td style="font-size:12px">Auto (PHEV)</td>
+      <td style="font-size:12px">DHT</td>
+      <td style="font-size:12px">7-Speed DCT</td>
+    </tr>
+  </tbody>
+</table></div>
+<p style="font-size:11px;color:var(--muted);margin-top:8px">* Turbo petrol variant figures. Changan UNI-S HEV powertrain specs remain unconfirmed at time of writing.</p>
+</div>
+
+<!-- BATTERY -->
+<div id="p-battery" class="panel">
+<div class="table-wrap"><table>
+  <colgroup><col><col><col><col><col></colgroup>
+  <thead><tr>
+    <th style="text-align:left">Specification</th>
+    <th><span class="th-car"><span class="th-pip" style="background:var(--c1)"></span>Deepal S05</span></th>
+    <th><span class="th-car"><span class="th-pip" style="background:var(--c2)"></span>JAECOO J7</span></th>
+    <th><span class="th-car"><span class="th-pip" style="background:var(--c3)"></span>Chery Tiggo 7</span></th>
+    <th><span class="th-car"><span class="th-pip" style="background:var(--c4)"></span>UNI-S HEV</span></th>
+  </tr></thead>
+  <tbody>
+    <tr class="sec-row"><td colspan="5">Battery</td></tr>
+    <tr class="data-row"><td>Battery capacity (kWh)</td>
+      <td><div class="bar-wrap"><span class="win">27.28 kWh</span><div class="bar-track"><div class="bar-fill" style="width:100%;background:var(--c1)"></div></div></div></td>
+      <td><div class="bar-wrap">18.3 kWh<div class="bar-track"><div class="bar-fill" style="width:67%;background:var(--c2)"></div></div></div></td>
+      <td><div class="bar-wrap">18.3 kWh<div class="bar-track"><div class="bar-fill" style="width:67%;background:var(--c3)"></div></div></div></td>
+      <td><span class="na">Not disclosed</span></td>
+    </tr>
+    <tr class="data-row"><td>Plug-in capable?</td>
+      <td class="good">Yes</td><td class="good">Yes</td><td class="good">Yes</td>
+      <td class="neg">No</td>
+    </tr>
+    <tr class="data-row"><td>Electric-only range (WLTP)</td>
+      <td><div class="bar-wrap"><span class="win">145 km</span><div class="bar-track"><div class="bar-fill" style="width:100%;background:var(--c1)"></div></div></div></td>
+      <td><div class="bar-wrap">90 km<div class="bar-track"><div class="bar-fill" style="width:62%;background:var(--c2)"></div></div></div></td>
+      <td><div class="bar-wrap">77 km<div class="bar-track"><div class="bar-fill" style="width:53%;background:var(--c3)"></div></div></div></td>
+      <td class="neg">None — HEV only</td>
+    </tr>
+    <tr class="data-row"><td>Vehicle-to-Load (V2L)</td>
+      <td><span class="win">6.6 kW</span></td>
+      <td>3.3 kW</td>
+      <td><span class="na">Not listed</span></td>
+      <td><span class="na">Not available</span></td>
+    </tr>
+    <tr class="sec-row"><td colspan="5">Charging & Usage</td></tr>
+    <tr class="data-row"><td>Best city EV usage?</td>
+      <td><span class="win">Yes — largest battery</span></td>
+      <td class="good">Good</td>
+      <td>Moderate</td>
+      <td class="neg">No — regen only</td>
+    </tr>
+    <tr class="data-row"><td>Can power appliances (V2L)?</td>
+      <td><span class="win">Yes — 6.6 kW</span></td>
+      <td>Yes — 3.3 kW</td>
+      <td><span class="na">Not confirmed</span></td>
+      <td class="neg">No</td>
+    </tr>
+  </tbody>
+</table></div>
+</div>
+
+<!-- DIMENSIONS -->
+<div id="p-dimensions" class="panel">
+<div class="table-wrap"><table>
+  <colgroup><col><col><col><col><col></colgroup>
+  <thead><tr>
+    <th style="text-align:left">Specification</th>
+    <th><span class="th-car"><span class="th-pip" style="background:var(--c1)"></span>Deepal S05</span></th>
+    <th><span class="th-car"><span class="th-pip" style="background:var(--c2)"></span>JAECOO J7</span></th>
+    <th><span class="th-car"><span class="th-pip" style="background:var(--c3)"></span>Chery Tiggo 7</span></th>
+    <th><span class="th-car"><span class="th-pip" style="background:var(--c4)"></span>UNI-S HEV</span></th>
+  </tr></thead>
+  <tbody>
+    <tr class="sec-row"><td colspan="5">Body Size</td></tr>
+    <tr class="data-row"><td>Length (mm)</td>
+      <td><span class="win">4,620</span></td><td>4,500</td><td>4,553</td><td>4,539</td>
+    </tr>
+    <tr class="data-row"><td>Width (mm)</td>
+      <td><span class="win">1,900</span></td><td>1,865</td><td>1,862</td><td>1,865</td>
+    </tr>
+    <tr class="data-row"><td>Height (mm)</td>
+      <td>1,600</td><td>1,670</td><td><span class="win">1,696</span></td><td>1,680</td>
+    </tr>
+    <tr class="data-row"><td>Wheelbase (mm)</td>
+      <td><div class="bar-wrap"><span class="win">2,880</span><div class="bar-track"><div class="bar-fill" style="width:100%;background:var(--c1)"></div></div></div></td>
+      <td><div class="bar-wrap">2,672<div class="bar-track"><div class="bar-fill" style="width:78%;background:var(--c2)"></div></div></div></td>
+      <td><div class="bar-wrap">2,670<div class="bar-track"><div class="bar-fill" style="width:78%;background:var(--c3)"></div></div></div></td>
+      <td><div class="bar-wrap">2,656<div class="bar-track"><div class="bar-fill" style="width:77%;background:var(--c4)"></div></div></div></td>
+    </tr>
+    <tr class="sec-row"><td colspan="5">Ground, Cargo & Weight</td></tr>
+    <tr class="data-row"><td>Ground clearance (mm)</td>
+      <td>169 mm</td><td>175 mm</td><td>175 mm</td>
+      <td><span class="win">203 mm</span></td>
+    </tr>
+    <tr class="data-row"><td>Boot space (L)</td>
+      <td><div class="bar-wrap">492 L<div class="bar-track"><div class="bar-fill" style="width:87%;background:var(--c1)"></div></div></div></td>
+      <td><div class="bar-wrap">500 L<div class="bar-track"><div class="bar-fill" style="width:88%;background:var(--c2)"></div></div></div></td>
+      <td><div class="bar-wrap"><span class="win">565 L</span><div class="bar-track"><div class="bar-fill" style="width:100%;background:var(--c3)"></div></div></div></td>
+      <td><div class="bar-wrap">480 L<div class="bar-track"><div class="bar-fill" style="width:85%;background:var(--c4)"></div></div></div></td>
+    </tr>
+    <tr class="data-row"><td>Fuel tank (L)</td>
+      <td>45 L</td><td>51 L</td><td><span class="win">60 L</span></td><td>55 L</td>
+    </tr>
+    <tr class="data-row"><td>Kerb weight (kg)</td>
+      <td>1,856 kg</td><td>1,795 kg</td><td>1,785 kg</td>
+      <td><span class="win">1,520 kg</span></td>
+    </tr>
+    <tr class="data-row"><td>Tyre / wheel size</td>
+      <td>18-inch</td>
+      <td><span class="win">19-inch</span></td>
+      <td>18″ — 225/60/R18</td>
+      <td><span class="win">19-inch</span></td>
+    </tr>
+    <tr class="data-row"><td>Seating capacity</td>
+      <td>5</td><td>5</td><td>5</td><td>5</td>
+    </tr>
+  </tbody>
+</table></div>
+</div>
+
+<!-- SAFETY -->
+<div id="p-safety" class="panel">
+<div class="table-wrap"><table>
+  <colgroup><col><col><col><col><col></colgroup>
+  <thead><tr>
+    <th style="text-align:left">Specification</th>
+    <th><span class="th-car"><span class="th-pip" style="background:var(--c1)"></span>Deepal S05</span></th>
+    <th><span class="th-car"><span class="th-pip" style="background:var(--c2)"></span>JAECOO J7</span></th>
+    <th><span class="th-car"><span class="th-pip" style="background:var(--c3)"></span>Chery Tiggo 7</span></th>
+    <th><span class="th-car"><span class="th-pip" style="background:var(--c4)"></span>UNI-S HEV</span></th>
+  </tr></thead>
+  <tbody>
+    <tr class="sec-row"><td colspan="5">Passive Safety</td></tr>
+    <tr class="data-row"><td>Airbags</td>
+      <td><div class="bar-wrap">6<div class="bar-track"><div class="bar-fill" style="width:75%;background:var(--c1)"></div></div></div></td>
+      <td><div class="bar-wrap">7<div class="bar-track"><div class="bar-fill" style="width:87%;background:var(--c2)"></div></div></div></td>
+      <td><div class="bar-wrap"><span class="win">8</span><div class="bar-track"><div class="bar-fill" style="width:100%;background:var(--c3)"></div></div></div></td>
+      <td><div class="bar-wrap">6<div class="bar-track"><div class="bar-fill" style="width:75%;background:var(--c4)"></div></div></div></td>
+    </tr>
+    <tr class="sec-row"><td colspan="5">Active Safety & Driver Assistance</td></tr>
+    <tr class="data-row"><td>ADAS level</td>
+      <td><span class="win">Level 2</span></td>
+      <td><span class="win">Level 2 / 2.5</span></td>
+      <td><span class="win">Level 2 / 2.5</span></td>
+      <td><span class="win">Level 2</span></td>
+    </tr>
+    <tr class="data-row"><td>Surround camera</td>
+      <td><span class="win">540°</span></td>
+      <td><span class="win">540°</span></td>
+      <td><span class="win">540°</span></td>
+      <td><span class="win">540°</span></td>
+    </tr>
+  </tbody>
+</table></div>
+</div>
+
+<!-- TECHNOLOGY -->
+<div id="p-technology" class="panel">
+<div class="table-wrap"><table>
+  <colgroup><col><col><col><col><col></colgroup>
+  <thead><tr>
+    <th style="text-align:left">Specification</th>
+    <th><span class="th-car"><span class="th-pip" style="background:var(--c1)"></span>Deepal S05</span></th>
+    <th><span class="th-car"><span class="th-pip" style="background:var(--c2)"></span>JAECOO J7</span></th>
+    <th><span class="th-car"><span class="th-pip" style="background:var(--c3)"></span>Chery Tiggo 7</span></th>
+    <th><span class="th-car"><span class="th-pip" style="background:var(--c4)"></span>UNI-S HEV</span></th>
+  </tr></thead>
+  <tbody>
+    <tr class="sec-row"><td colspan="5">Displays & Connectivity</td></tr>
+    <tr class="data-row"><td>Instrument / head-up display</td>
+      <td><span class="win">AR HUD</span></td>
+      <td>10.25″ screen + HUD</td>
+      <td>12.3″ screen</td>
+      <td>12.8″ + Android Auto / CarPlay</td>
+    </tr>
+    <tr class="data-row"><td>Android Auto / CarPlay</td>
+      <td><span class="na">Not listed</span></td>
+      <td><span class="na">Not listed</span></td>
+      <td><span class="na">Not listed</span></td>
+      <td><span class="win">Yes</span></td>
+    </tr>
+    <tr class="sec-row"><td colspan="5">Audio & Comfort</td></tr>
+    <tr class="data-row"><td>Audio system</td>
+      <td><span class="win">14 speakers</span></td>
+      <td>8 — Sony</td>
+      <td>8 — Sony</td>
+      <td>8 speakers</td>
+    </tr>
+    <tr class="data-row"><td>Sunroof</td>
+      <td>Panoramic</td>
+      <td>Panoramic</td>
+      <td>Panoramic</td>
+      <td><span class="win">Panoramic + rain-auto-close</span></td>
+    </tr>
+    <tr class="data-row"><td>Seat heating / ventilation</td>
+      <td><span class="na">Not listed</span></td>
+      <td><span class="na">Not listed</span></td>
+      <td><span class="na">Not listed</span></td>
+      <td><span class="win">Front heating + ventilation</span></td>
+    </tr>
+    <tr class="sec-row"><td colspan="5">Smart & Convenience Features</td></tr>
+    <tr class="data-row"><td>Remote parking</td>
+      <td><span class="win">Yes</span></td>
+      <td class="neg">No</td>
+      <td class="neg">No</td>
+      <td><span class="win">Via key fob</span></td>
+    </tr>
+    <tr class="data-row"><td>Smartphone key</td>
+      <td><span class="win">Yes</span></td>
+      <td>Dedicated app</td>
+      <td>Dedicated app</td>
+      <td><span class="win">Yes</span></td>
+    </tr>
+    <tr class="data-row"><td>Voice assistant</td>
+      <td><span class="win">Yes</span></td>
+      <td><span class="win">Yes</span></td>
+      <td><span class="win">Yes</span></td>
+      <td><span class="win">Yes</span></td>
+    </tr>
+  </tbody>
+</table></div>
+</div>
+
+<!-- VERDICT -->
+<div id="p-verdict" class="panel">
+<div class="table-wrap"><table>
+  <colgroup><col><col><col><col><col></colgroup>
+  <thead><tr>
+    <th style="text-align:left">Category</th>
+    <th><span class="th-car"><span class="th-pip" style="background:var(--c1)"></span>Deepal S05</span></th>
+    <th><span class="th-car"><span class="th-pip" style="background:var(--c2)"></span>JAECOO J7</span></th>
+    <th><span class="th-car"><span class="th-pip" style="background:var(--c3)"></span>Chery Tiggo 7</span></th>
+    <th><span class="th-car"><span class="th-pip" style="background:var(--c4)"></span>UNI-S HEV</span></th>
+  </tr></thead>
+  <tbody>
+    <tr class="sec-row"><td colspan="5">Category scores (out of 5)</td></tr>
+    <tr class="data-row"><td>Price / Value</td>
+      <td><span class="stars s4">★★★★☆</span></td>
+      <td><span class="stars s3">★★★☆☆</span></td>
+      <td><span class="stars s5">★★★★★</span></td>
+      <td><span class="stars s4">★★★★☆</span></td>
+    </tr>
+    <tr class="data-row"><td>Power & performance</td>
+      <td><span class="stars s3">★★★☆☆</span></td>
+      <td><span class="stars s5">★★★★★</span></td>
+      <td><span class="stars s5">★★★★★</span></td>
+      <td><span class="stars s3">★★★☆☆</span></td>
+    </tr>
+    <tr class="data-row"><td>EV / battery range</td>
+      <td><span class="stars s5">★★★★★</span></td>
+      <td><span class="stars s4">★★★★☆</span></td>
+      <td><span class="stars s3">★★★☆☆</span></td>
+      <td><span class="stars s2">★☆☆☆☆</span></td>
+    </tr>
+    <tr class="data-row"><td>Cabin & interior size</td>
+      <td><span class="stars s5">★★★★★</span></td>
+      <td><span class="stars s3">★★★☆☆</span></td>
+      <td><span class="stars s4">★★★★☆</span></td>
+      <td><span class="stars s3">★★★☆☆</span></td>
+    </tr>
+    <tr class="data-row"><td>Safety</td>
+      <td><span class="stars s3">★★★☆☆</span></td>
+      <td><span class="stars s4">★★★★☆</span></td>
+      <td><span class="stars s5">★★★★★</span></td>
+      <td><span class="stars s4">★★★★☆</span></td>
+    </tr>
+    <tr class="data-row"><td>Technology & features</td>
+      <td><span class="stars s5">★★★★★</span></td>
+      <td><span class="stars s4">★★★★☆</span></td>
+      <td><span class="stars s3">★★★☆☆</span></td>
+      <td><span class="stars s5">★★★★★</span></td>
+    </tr>
+    <tr class="data-row"><td>Fuel efficiency</td>
+      <td><span class="stars s4">★★★★☆</span></td>
+      <td><span class="stars s3">★★★☆☆</span></td>
+      <td><span class="stars s3">★★★☆☆</span></td>
+      <td><span class="stars s5">★★★★★</span></td>
+    </tr>
+    <tr class="sec-row"><td colspan="5">Overall assessment</td></tr>
+    <tr class="data-row"><td>Best for</td>
+      <td style="font-size:12px;color:var(--text2)">City EV driving; long electric range; V2L power users</td>
+      <td style="font-size:12px;color:var(--text2)">Power-focused buyers; premium Sony audio</td>
+      <td style="font-size:12px;color:var(--text2)"><span class="win" style="margin-bottom:4px;display:inline-flex">Best value pick</span><br>Cheapest PHEV, most airbags, large boot</td>
+      <td style="font-size:12px;color:var(--text2)">High-mileage petrol users; tech enthusiasts</td>
+    </tr>
+    <tr class="data-row"><td>Main strength</td>
+      <td style="font-size:12px">Largest battery · longest EV range · unique RWD</td>
+      <td style="font-size:12px">Equal power to Tiggo 7 + Sony audio</td>
+      <td style="font-size:12px">Cheapest · most airbags · largest boot</td>
+      <td style="font-size:12px">Most advanced cabin tech &amp; ADAS · lightest kerb weight</td>
+    </tr>
+    <tr class="data-row"><td>Main weakness</td>
+      <td style="font-size:12px;color:var(--muted)">Lowest combined power (215 hp)</td>
+      <td style="font-size:12px;color:var(--muted)">Priciest in group at Rs. 1.05 Cr</td>
+      <td style="font-size:12px;color:var(--muted)">Newer brand — resale uncertainty</td>
+      <td style="font-size:12px;color:var(--muted)">No plug-in; HEV specs unconfirmed</td>
+    </tr>
+    <tr class="data-row"><td>Value rating</td>
+      <td><span class="stars s4">★★★★☆</span></td>
+      <td><span class="stars s3">★★★☆☆</span></td>
+      <td><span class="stars s5">★★★★★</span></td>
+      <td><span class="stars s4">★★★★☆</span><div style="font-size:10px;color:var(--muted);margin-top:2px">Pending price</div></td>
+    </tr>
+  </tbody>
+</table></div>
+</div><!-- /verdict -->
+
+</div><!-- /table-outer -->
+
+<!-- SCORE SUMMARY -->
+<div class="scores-section">
+  <div class="score-grid">
+    <div class="score-head">Category</div>
+    <div class="score-head" style="color:var(--c1)">Deepal S05</div>
+    <div class="score-head" style="color:var(--c2)">JAECOO J7</div>
+    <div class="score-head" style="color:var(--c3)">Chery Tiggo 7</div>
+    <div class="score-head" style="color:var(--c4)">UNI-S HEV</div>
+    <div class="score-row"><div class="sc">Price / Value</div><div class="sc sc4">4</div><div class="sc sc3">3</div><div class="sc sc5">5</div><div class="sc sc4">4</div></div>
+    <div class="score-row"><div class="sc">Power &amp; Performance</div><div class="sc sc3">3</div><div class="sc sc5">5</div><div class="sc sc5">5</div><div class="sc sc3">3</div></div>
+    <div class="score-row"><div class="sc">EV / Battery Range</div><div class="sc sc5">5</div><div class="sc sc4">4</div><div class="sc sc3">3</div><div class="sc sc2">1</div></div>
+    <div class="score-row"><div class="sc">Cabin &amp; Interior Size</div><div class="sc sc5">5</div><div class="sc sc3">3</div><div class="sc sc4">4</div><div class="sc sc3">3</div></div>
+    <div class="score-row"><div class="sc">Safety</div><div class="sc sc3">3</div><div class="sc sc4">4</div><div class="sc sc5">5</div><div class="sc sc4">4</div></div>
+    <div class="score-row"><div class="sc">Technology &amp; Features</div><div class="sc sc5">5</div><div class="sc sc4">4</div><div class="sc sc3">3</div><div class="sc sc5">5</div></div>
+    <div class="score-row"><div class="sc">Fuel Efficiency</div><div class="sc sc4">4</div><div class="sc sc3">3</div><div class="sc sc3">3</div><div class="sc sc5">5</div></div>
+    <div class="score-row total-row">
+      <div class="sc">Total — out of 35</div>
+      <div class="sc total-highlight" style="color:var(--c1)">29</div>
+      <div class="sc total-highlight" style="color:var(--c2)">26</div>
+      <div class="sc total-highlight" style="color:var(--c3)">28</div>
+      <div class="sc total-highlight" style="color:var(--c4)">25</div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <div class="footer-note">
+    <strong>Sources &amp; notes:</strong> Data sourced from PakWheels.com (Nov 2025 – Apr 2026) and official brand releases. ★ denotes best-in-category within this four-car group only. Changan UNI-S HEV powertrain figures shown reflect the non-hybrid turbo variant unveiled at launch — HEV-specific power output is expected to be higher. Chery Tiggo 7 wheelbase updated to 2,670 mm per latest listing. JAECOO J7 price updated to Rs. 1.05 crore. Chery Tiggo 7 electric range updated to 77 km WLTP. All prices are ex-factory and subject to change. Score ratings are editorial assessments based on available specifications. Comparison compiled April 2026.
+  </div>
+</div>
+
+<script>
+function sw(id, btn) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('p-' + id).classList.add('active');
+  btn.classList.add('active');
+}
+</script>
+</body>
+</html>
